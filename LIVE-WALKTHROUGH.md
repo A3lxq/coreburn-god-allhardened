@@ -68,7 +68,13 @@ this repo's own reference exploit script originally had this constant
 as `0x2470`, one byte too high, which silently produced a non-page-
 aligned, wrong `pie_base` and broke every address derived from it;
 fixed as part of writing this walkthrough, see the commit that added
-this file).
+this file). Re-confirmed correct via a byte-for-byte fresh rebuild
+from this repo's own Dockerfile and a live PROVE round-trip; a later
+live-simulation run that found `0x2470` working instead was against
+a deployment built before this fix landed, not evidence the fix was
+wrong. `docker/exploit_test.py` now self-checks this constant against
+PROVE and falls back to a bounded live search if a future base-image
+update ever shifts it again, instead of failing outright.
 
 ```
 heap_pos    = 0x56c9eba1a540   # position 14
